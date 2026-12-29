@@ -15,6 +15,9 @@
 
 int main(int argc, char *argv[])
 {
+
+    struct tm time;
+
     QApplication app(argc, argv);
     QWidget *widget = new QWidget;
     QHBoxLayout *layout = new QHBoxLayout(widget);
@@ -27,6 +30,20 @@ int main(int argc, char *argv[])
         widget->setFixedSize((1000 / 2) * 2, 1000 / 2);
 
         QPushButton *button = new QPushButton("Open VSCode");
+        QPalette paletteUI = app.palette();
+
+
+        if (time.tm_hour <= 11) {
+
+            paletteUI.setColor(QPalette::Window, QColor(20, 20, 20));
+            app.setPalette(paletteUI);
+        }
+
+        else if (time.tm_hour >= 12 && time.tm_hour <= 16) {
+
+            paletteUI.setColor(QPalette::Window, QColor(255, 255, 255));
+            app.setPalette(paletteUI);
+        }
 
         QLabel *label = new QLabel("Hello World");
 
@@ -45,9 +62,12 @@ int main(int argc, char *argv[])
             l->addWidget(enabled);
 
             QCheckBox::connect(enabled, &QCheckBox::clicked, [&]() {
+
                 if (enabled->isChecked()) {
+
                     label->setText("Enabled: true");
                     system("code .");
+
                 }
                 else {
                     label->setText("Enabled: false");
@@ -56,16 +76,6 @@ int main(int argc, char *argv[])
             });
 
             l->addWidget(label);
-
-                // QPushButton::connect(buttons, &QPushButton::clicked, [&]() {
-
-                //     system("code .");
-                //     win->setVisible(false);
-
-                // });
-
-
-                // l->addWidget(label)
 
             QPushButton::connect(close, &QPushButton::clicked, [&]() {
                 QApplication::closeAllWindows();
