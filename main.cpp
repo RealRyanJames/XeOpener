@@ -56,6 +56,20 @@ public:
 };
 
 
+class ShowGithubPageIcon {
+
+private:
+
+    bool isShownGithubPage;
+
+public:
+
+    bool ShowPageInitiailizer(bool isGithubPage) {
+        this->isShownGithubPage = isGithubPage;
+        return this->isShownGithubPage;
+    }
+};
+
 int main(int argc, char *argv[])
 {
 
@@ -180,13 +194,29 @@ int main(int argc, char *argv[])
         QCheckBox::connect(enableNextPage, &QCheckBox::clicked, [&]() {
 
             if (enableNextPage->isChecked()) {
-                palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Green));
-                app.setPalette(palBackgroundMain);
+                ShowGithubPageIcon iconChecked;
+                bool githubPageShown = iconChecked.ShowPageInitiailizer(true);
+                if (githubPageShown) {
+
+                    QPushButton *buttonPagePassed = new QPushButton("Show Extra Menu");
+                    QPushButton::connect(buttonPagePassed, &QPushButton::clicked, [&]() {
+
+                        QWidget *widgetPage = new QWidget;
+                        widgetPage->setFixedSize((1000 / 2) * 2, 1000 / 2);
+                        widgetPage->show();
+                        widget->hide();
+                        win->hide();
+                    });
+
+                    layout->addWidget(buttonPagePassed);
+                }
+
+                // palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Green));
+                // app.setPalette(palBackgroundMain);
 
                 label->setText("NextPage: True");
                 widget->show();
                 win->setVisible(false);
-                button->hide();
 
             }
 
