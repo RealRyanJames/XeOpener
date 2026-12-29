@@ -26,10 +26,6 @@ int main(int argc, char *argv[])
 
     if (en.isEnabled()) {
 
-        QTableWidget *tWidget = new QTableWidget();
-        tWidget->setColumnCount(4);
-
-
         QCheckBox *enabled = new QCheckBox("Enable: IDE");
 
         widget->setFixedSize((1000 / 2) * 2, 1000 / 2);
@@ -66,7 +62,7 @@ int main(int argc, char *argv[])
             QVBoxLayout *l = new QVBoxLayout(win);
 
             l->addWidget(enabled);
-            l->addWidget(tWidget);
+
 
             QCheckBox::connect(enabled, &QCheckBox::clicked, [&]() {
 
@@ -74,8 +70,8 @@ int main(int argc, char *argv[])
 
                     label->setText("Enabled: true");
                     system("code .");
-
                 }
+
                 else {
                     label->setText("Enabled: false");
                 }
@@ -83,6 +79,15 @@ int main(int argc, char *argv[])
             });
 
             l->addWidget(label);
+
+            QPushButton *backButton = new QPushButton("Go Back");
+            l->addWidget(backButton);
+
+            QPushButton::connect(backButton, &QPushButton::clicked, [&]() {
+
+                widget->show();
+
+            });
 
             QPushButton::connect(close, &QPushButton::clicked, [&]() {
                 QApplication::closeAllWindows();
@@ -96,8 +101,9 @@ int main(int argc, char *argv[])
             win->show();
             l->addWidget(close, 0, Qt::AlignCenter);
             widget->setVisible(false);
-
         });
+
+
 
         layout->addWidget(button);
         button->show();
