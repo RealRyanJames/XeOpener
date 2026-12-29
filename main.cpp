@@ -66,34 +66,12 @@ int main(int argc, char *argv[])
     QWidget *widget = new QWidget;
     QVBoxLayout *layout = new QVBoxLayout(widget);
     Enabled::OnEnable en{};
-
+    QWidget *win = new QWidget;
     QPalette palBackgroundMain = app.palette();
 
     if (en.isEnabled()) {
 
         QLabel *label = new QLabel("Running");
-
-        QCheckBox *enableNextPage = new QCheckBox("Open Next Page | X");
-
-        QCheckBox::connect(enableNextPage, &QCheckBox::clicked, [&]() {
-
-            if (enableNextPage->isChecked()) {
-                palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Green));
-                app.setPalette(palBackgroundMain);
-
-                label->setText("NextPage: True");
-                widget->show();
-            }
-
-            else {
-                palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Red));
-                app.setPalette(palBackgroundMain);
-                label->setText("NextPage false");
-                widget->setVisible(false);
-            }
-        });
-
-        layout->addWidget(enableNextPage);
 
         QCheckBox *enabled = new QCheckBox("Enable: IDE");
 
@@ -133,6 +111,7 @@ int main(int argc, char *argv[])
 
         QApplication::setApplicationName("Zrafty XeOpener Application");
 
+
         QPushButton::connect(button, &QPushButton::clicked, [&]() {
 
             QApplication::setApplicationName("Welcome to Zrafty | User");
@@ -140,7 +119,6 @@ int main(int argc, char *argv[])
 
             QPushButton *close = new QPushButton("Close");
 
-            QWidget *win = new QWidget;
             QPushButton *buttons = new QPushButton("Open Editor");
             QVBoxLayout *l = new QVBoxLayout(win);
 
@@ -197,7 +175,31 @@ int main(int argc, char *argv[])
         });
 
 
+        QCheckBox *enableNextPage = new QCheckBox("Open Next Page | X");
 
+        QCheckBox::connect(enableNextPage, &QCheckBox::clicked, [&]() {
+
+            if (enableNextPage->isChecked()) {
+                palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Green));
+                app.setPalette(palBackgroundMain);
+
+                label->setText("NextPage: True");
+                widget->show();
+                win->setVisible(false);
+                button->hide();
+
+            }
+
+            else {
+                palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Red));
+                app.setPalette(palBackgroundMain);
+                label->setText("NextPage false");
+                widget->setVisible(false);
+                button->show();
+            }
+        });
+
+        layout->addWidget(enableNextPage);
         layout->addWidget(button);
         button->show();
 
