@@ -198,12 +198,18 @@ int main(int argc, char *argv[])
                 bool githubPageShown = iconChecked.ShowPageInitiailizer(true);
                 if (githubPageShown) {
 
+
                     QPushButton *buttonPagePassed = new QPushButton("Show Extra Menu");
                     QPushButton::connect(buttonPagePassed, &QPushButton::clicked, [&]() {
 
+                        QApplication::setApplicationName("Zrafty XeOpener / Users Page");
+                        QLabel *TitleLabel = new QLabel("Zrafty XeOpener / Users Page");
                         QWidget *widgetPage = new QWidget;
+                        QHBoxLayout *h = new QHBoxLayout(widgetPage);
                         widgetPage->setFixedSize((1000 / 2) * 2, 1000 / 2);
                         widgetPage->show();
+                        h->addWidget(TitleLabel);
+
                         widget->hide();
                         win->hide();
                     });
