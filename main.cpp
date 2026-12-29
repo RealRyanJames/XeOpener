@@ -11,6 +11,7 @@
 #include <QProcess>
 #include <QCheckBox>
 #include <QLabel>
+#include <QTableWidget>
 #include "Functions.hpp"
 
 int main(int argc, char *argv[])
@@ -25,12 +26,17 @@ int main(int argc, char *argv[])
 
     if (en.isEnabled()) {
 
+        QTableWidget *tWidget = new QTableWidget();
+        tWidget->setColumnCount(4);
+
+
         QCheckBox *enabled = new QCheckBox("Enable: IDE");
 
         widget->setFixedSize((1000 / 2) * 2, 1000 / 2);
 
         QPushButton *button = new QPushButton("Open VSCode");
         QPalette paletteUI = app.palette();
+
 
 
         if (time.tm_hour <= 11) {
@@ -60,6 +66,7 @@ int main(int argc, char *argv[])
             QVBoxLayout *l = new QVBoxLayout(win);
 
             l->addWidget(enabled);
+            l->addWidget(tWidget);
 
             QCheckBox::connect(enabled, &QCheckBox::clicked, [&]() {
 
