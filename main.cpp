@@ -13,6 +13,7 @@
 #include <QLabel>
 #include <QTableWidget>
 #include "Functions.hpp"
+#include <windows.h>
 
 enum ColorPicked {
 
@@ -67,6 +68,10 @@ public:
     bool ShowPageInitiailizer(bool isGithubPage) {
         this->isShownGithubPage = isGithubPage;
         return this->isShownGithubPage;
+    }
+
+    std::string URL() {
+        return "http://www.github.com/RealRyanJames";
     }
 };
 
@@ -205,10 +210,22 @@ int main(int argc, char *argv[])
                         QApplication::setApplicationName("Zrafty XeOpener / Users Page");
                         QLabel *TitleLabel = new QLabel("Zrafty XeOpener / Users Page");
                         QWidget *widgetPage = new QWidget;
-                        QHBoxLayout *h = new QHBoxLayout(widgetPage);
+                        QVBoxLayout *h = new QVBoxLayout(widgetPage);
                         widgetPage->setFixedSize((1000 / 2) * 2, 1000 / 2);
                         widgetPage->show();
                         h->addWidget(TitleLabel);
+
+                        QPushButton *conButtonWindow = new QPushButton("Open Github Profile");
+
+                        QPushButton::connect(conButtonWindow, &QPushButton::clicked, [&]() {
+
+                            std::string s = std::string("start ").append(iconChecked.URL());
+                            system(s.c_str());
+                        });
+
+                        conButtonWindow->setStyleSheet("padding: 11px; background-color: #fff; color: #101010;");
+
+                        h->addWidget(conButtonWindow);
 
                         widget->hide();
                         win->hide();
