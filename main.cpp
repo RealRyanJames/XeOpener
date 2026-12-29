@@ -14,6 +14,31 @@
 #include <QTableWidget>
 #include "Functions.hpp"
 
+enum ColorPicked {
+
+    Red,
+    Green,
+    Blue,
+};
+
+QColor GetColor(ColorPicked colorBaseName) {
+
+    switch(colorBaseName) {
+
+    case ColorPicked::Red:
+        return QColor(255, 0, 0);
+        break;
+
+    case ColorPicked::Green:
+        return QColor(0, 255, 0);
+        break;
+
+    case ColorPicked::Blue:
+        return QColor(0, 0, 255);
+        break;
+    }
+}
+
 class ShowUIElement {
 
 private:
@@ -30,17 +55,45 @@ public:
     }
 };
 
+
 int main(int argc, char *argv[])
 {
 
     struct tm time;
+
 
     QApplication app(argc, argv);
     QWidget *widget = new QWidget;
     QVBoxLayout *layout = new QVBoxLayout(widget);
     Enabled::OnEnable en{};
 
+    QPalette palBackgroundMain = app.palette();
+
     if (en.isEnabled()) {
+
+        QLabel *label = new QLabel("Running");
+
+        QCheckBox *enableNextPage = new QCheckBox("Open Next Page | X");
+
+        QCheckBox::connect(enableNextPage, &QCheckBox::clicked, [&]() {
+
+            if (enableNextPage->isChecked()) {
+                palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Green));
+                app.setPalette(palBackgroundMain);
+
+                label->setText("NextPage: True");
+                widget->show();
+            }
+
+            else {
+                palBackgroundMain.setColor(QPalette::Window, GetColor(ColorPicked::Red));
+                app.setPalette(palBackgroundMain);
+                label->setText("NextPage false");
+                widget->setVisible(false);
+            }
+        });
+
+        layout->addWidget(enableNextPage);
 
         QCheckBox *enabled = new QCheckBox("Enable: IDE");
 
@@ -57,6 +110,14 @@ int main(int argc, char *argv[])
         TitleLabel->setAlignment(Qt::AlignCenter);
         TitleLabel->setFont(fontLabel);
 
+        QLabel *AuthorLabel = new QLabel("Current Version is v0.2");
+        AuthorLabel->setAlignment(Qt::AlignCenter);
+
+        QFont fontAuthorLabel("sans-serif", 20 - 7, QFont::Thin);
+        AuthorLabel->setFont(fontAuthorLabel);
+
+        layout->addWidget(AuthorLabel);
+
         if (time.tm_hour <= 11) {
 
             paletteUI.setColor(QPalette::Window, QColor(20, 20, 20));
@@ -69,7 +130,6 @@ int main(int argc, char *argv[])
             app.setPalette(paletteUI);
         }
 
-        QLabel *label = new QLabel("Hello World");
 
         QApplication::setApplicationName("Zrafty XeOpener Application");
 

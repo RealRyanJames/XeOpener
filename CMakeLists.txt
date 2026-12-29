@@ -18,6 +18,7 @@ qt_add_qml_module(appNotepadExe
     QML_FILES
         Main.qml
         SOURCES Functions.hpp
+    RESOURCES ReleaseNotes0.2.md
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
