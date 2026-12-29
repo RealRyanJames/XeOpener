@@ -14,6 +14,22 @@
 #include <QTableWidget>
 #include "Functions.hpp"
 
+class ShowUIElement {
+
+private:
+    bool show;
+
+public:
+
+    ShowUIElement() {
+        this->show = true;
+    }
+
+    bool isShwoingUi() {
+        return this->show;
+    }
+};
+
 int main(int argc, char *argv[])
 {
 
@@ -21,7 +37,7 @@ int main(int argc, char *argv[])
 
     QApplication app(argc, argv);
     QWidget *widget = new QWidget;
-    QHBoxLayout *layout = new QHBoxLayout(widget);
+    QVBoxLayout *layout = new QVBoxLayout(widget);
     Enabled::OnEnable en{};
 
     if (en.isEnabled()) {
@@ -33,7 +49,13 @@ int main(int argc, char *argv[])
         QPushButton *button = new QPushButton("Open VSCode");
         QPalette paletteUI = app.palette();
 
+        QLabel *TitleLabel = new QLabel("Zrafty XeOpener Application");
+        layout->addWidget(TitleLabel);
+        QFont fontLabel("sans-serif", 20 - 5, QFont::Bold);
 
+        TitleLabel->setStyleSheet("text-decoration: underline");
+        TitleLabel->setAlignment(Qt::AlignCenter);
+        TitleLabel->setFont(fontLabel);
 
         if (time.tm_hour <= 11) {
 
@@ -49,7 +71,8 @@ int main(int argc, char *argv[])
 
         QLabel *label = new QLabel("Hello World");
 
-        QApplication::setApplicationName("Zrafty XeOpener Application v0.1");
+        QApplication::setApplicationName("Zrafty XeOpener Application");
+
         QPushButton::connect(button, &QPushButton::clicked, [&]() {
 
             QApplication::setApplicationName("Welcome to Zrafty | User");
@@ -85,7 +108,17 @@ int main(int argc, char *argv[])
 
             QPushButton::connect(backButton, &QPushButton::clicked, [&]() {
 
-                widget->show();
+                ShowUIElement element;
+                bool isShowing = element.isShwoingUi();
+
+                if (isShowing) {
+                    win->setVisible(false);
+                }
+
+                if (element.isShwoingUi()) {
+                    widget->show();
+                }
+
 
             });
 
