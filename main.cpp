@@ -57,6 +57,7 @@ public:
 };
 
 
+
 class ShowGithubPageIcon {
 
 private:
@@ -75,10 +76,38 @@ public:
     }
 };
 
+class DateNow {
+
+public:
+
+    struct tm time;
+    QLabel label;
+
+
+    void GetMorning(QLabel *l) const {
+
+        l->setText("Good Morning...");
+    }
+
+    void GetAfternoon(QLabel *l) const {
+
+        l->setText("Good Afternoon...");
+    }
+
+
+    void GetEvening(QLabel *l) {
+
+        l->setText("Good Evening...");
+    }
+
+};
+
+
 int main(int argc, char *argv[])
 {
 
     struct tm time;
+
 
 
     QApplication app(argc, argv);
@@ -91,6 +120,9 @@ int main(int argc, char *argv[])
     if (en.isEnabled()) {
 
         QLabel *label = new QLabel("Running");
+        QLabel *dateNowTime = new QLabel("Good: null");
+
+        DateNow date;
 
         QCheckBox *enabled = new QCheckBox("Enable: IDE");
 
@@ -175,8 +207,6 @@ int main(int argc, char *argv[])
                 if (element.isShwoingUi()) {
                     widget->show();
                 }
-
-
             });
 
             QPushButton::connect(close, &QPushButton::clicked, [&]() {
@@ -192,6 +222,22 @@ int main(int argc, char *argv[])
             l->addWidget(close, 0, Qt::AlignCenter);
             widget->setVisible(false);
         });
+
+        if (date.time.tm_hour < 11) {
+            date.GetMorning(dateNowTime);
+        }
+
+        else if (date.time.tm_hour > 11 || date.time.tm_hour < 17) {
+
+            date.GetAfternoon(dateNowTime);
+        }
+
+        else if (date.time.tm_hour > 17 || date.time.tm_hour < 25){
+            date.GetEvening(dateNowTime);
+        }
+
+        dateNowTime->setAlignment(Qt::AlignCenter);
+        layout->addWidget(dateNowTime);
 
 
         QCheckBox *enableNextPage = new QCheckBox("Open Next Page | X");
